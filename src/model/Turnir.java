@@ -6,14 +6,16 @@ import java.util.List;
 
 public class Turnir implements Serializable {
     private String naziv;
-    private String sport;
-    private boolean kup;
-    private boolean uzvratne;
+    private String sport;          // npr. "Mali fudbal", "Košarka"
+    private boolean kup;           // true = kup, false = liga
+    private boolean uzvratne;      // uzvratne utakmice
     private int bodoviPobjeda = 3;
     private int bodoviNerijeseno = 1;
     private int bodoviPoraz = 0;
     private List<Ekipa> ekipe = new ArrayList<>();
     private List<Utakmica> utakmice = new ArrayList<>();
+    private List<KupKolo> kupKola = new ArrayList<>();
+    private List<Strijelac> strijelci = new ArrayList<>();
 
     public Turnir(String naziv, String sport, boolean kup, boolean uzvratne) {
         this.naziv = naziv;
@@ -34,6 +36,8 @@ public class Turnir implements Serializable {
     public int getBodoviPoraz() { return bodoviPoraz; }
     public List<Ekipa> getEkipe() { return ekipe; }
     public List<Utakmica> getUtakmice() { return utakmice; }
+    public List<KupKolo> getKupKola() { return kupKola; }
+    public List<Strijelac> getStrijelci() { return strijelci; }
 
     @Override
     public String toString() { return naziv + " (" + sport + ")"; }
