@@ -12,5 +12,6 @@ Skladištenje podataka: Lokalna datoteka (storage/DatotekaStorage.java)
 Autori
 
 Džejlan Solić
+
 Ajdin Fazlihodžić
 
