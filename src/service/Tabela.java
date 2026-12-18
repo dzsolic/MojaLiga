@@ -19,10 +19,19 @@ public class Tabela {
 
         List<RedTabele> tabela = new ArrayList<>(redovi.values());
         tabela.sort(
-                Comparator.comparingInt(RedTabele::getBodovi).reversed()
-                        .thenComparing(Comparator.comparingInt(RedTabele::getGolRazlika).reversed())
-                        .thenComparing(Comparator.comparingInt(RedTabele::getGolDati).reversed())
+            Comparator.comparingInt(RedTabele::getBodovi).reversed()
+                .thenComparing(Comparator.comparingInt(RedTabele::getGolRazlika).reversed())
+                .thenComparing(Comparator.comparingInt(RedTabele::getGolDati).reversed())
         );
         return tabela;
+    }
+
+    // Pobjednik lige (null dok sve utakmice nisu odigrane)
+    public Ekipa pobjednikLige(Turnir t) {
+        if (t.getUtakmice().isEmpty()) return null;
+        for (Utakmica u : t.getUtakmice()) {
+            if (!u.isOdigrana()) return null;
+        }
+        return izracunaj(t).get(0).getEkipa();
     }
 }

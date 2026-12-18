@@ -10,6 +10,11 @@ public class Korisnik implements Serializable {
     private String prezime;
     private String email;
     private boolean organizator;
+    private String omiljeniSport = "";
+    // poslovni profil
+    private String nazivKluba = "";
+    private String usluge = "";
+    private String billing = "";
 
     public Korisnik(String korisnickoIme, String salt, String hashLozinke,
                     String ime, String prezime, String email, boolean organizator) {
@@ -33,4 +38,12 @@ public class Korisnik implements Serializable {
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
     public boolean isOrganizator() { return organizator; }
+    public String getOmiljeniSport() { return omiljeniSport; }
+    public void setOmiljeniSport(String s) { this.omiljeniSport = s; }
+    public String getNazivKluba() { return nazivKluba; }
+    public void setNazivKluba(String s) { this.nazivKluba = s; }
+    public String getUsluge() { return usluge; }
+    public void setUsluge(String s) { this.usluge = s; }
+    public String getBilling() { return billing; }
+    public void setBilling(String s) { this.billing = s; }
 }

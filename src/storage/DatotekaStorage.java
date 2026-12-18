@@ -12,7 +12,6 @@ public class DatotekaStorage {
         }
     }
 
-    // ako datoteka ne postoji ili je oštećena, vraća prazne podatke
     public Podaci ucitaj() {
         File f = new File(FAJL);
         if (!f.exists()) return new Podaci();

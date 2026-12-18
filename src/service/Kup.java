@@ -6,7 +6,6 @@ import java.util.*;
 public class Kup {
     private Izvlacenje izvlacenje = new Izvlacenje();
 
-    // Počinje kup: izvlači prvo kolo među svim ekipama
     public void pocni(Turnir t) {
         t.getKupKola().clear();
         napraviKolo(t, t.getEkipe());
@@ -28,7 +27,6 @@ public class Kup {
         return k.isEmpty() ? null : k.get(k.size() - 1);
     }
 
-    // Ako je zadnje kolo završeno, izvlači sljedeće. Vraća false ako nema sljedećeg kola.
     public boolean sljedeceKolo(Turnir t) {
         KupKolo zadnje = posljednjeKolo(t);
         if (zadnje == null || !zadnje.zavrseno()) return false;
@@ -46,7 +44,6 @@ public class Kup {
         return true;
     }
 
-    // Pobjednik turnira (null dok finale nije završeno)
     public Ekipa pobjednikTurnira(Turnir t) {
         KupKolo zadnje = posljednjeKolo(t);
         if (zadnje == null) return null;

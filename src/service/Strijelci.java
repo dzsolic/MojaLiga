@@ -17,6 +17,13 @@ public class Strijelci {
         t.getStrijelci().add(novi);
     }
 
+    public void ukloniGol(Turnir t, Strijelac s) {
+        s.ukloniGol();
+        if (s.getGolovi() == 0) {
+            t.getStrijelci().remove(s);
+        }
+    }
+
     public List<Strijelac> rangLista(Turnir t) {
         List<Strijelac> lista = new ArrayList<>(t.getStrijelci());
         lista.sort(Comparator.comparingInt(Strijelac::getGolovi).reversed());

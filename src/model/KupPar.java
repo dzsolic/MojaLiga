@@ -28,9 +28,12 @@ public class KupPar implements Serializable {
         return g;
     }
 
+    public boolean sveOdigrano() {
+        return prva.isOdigrana() && (uzvrat == null || uzvrat.isOdigrana());
+    }
+
     public boolean zavrsen() {
-        if (!prva.isOdigrana()) return false;
-        if (uzvrat != null && !uzvrat.isOdigrana()) return false;
+        if (!sveOdigrano()) return false;
         return getGolovi1() != getGolovi2() || pobjednikPenala != null;
     }
 
@@ -45,6 +48,7 @@ public class KupPar implements Serializable {
     public Ekipa getEkipa2() { return ekipa2; }
     public Utakmica getPrva() { return prva; }
     public Utakmica getUzvrat() { return uzvrat; }
+    public Ekipa getPobjednikPenala() { return pobjednikPenala; }
     public void setPobjednikPenala(Ekipa e) { this.pobjednikPenala = e; }
 
     @Override

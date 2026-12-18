@@ -13,6 +13,7 @@ public class Strijelac implements Serializable {
     }
 
     public void dodajGol() { golovi++; }
+    public void ukloniGol() { if (golovi > 0) golovi--; }
 
     public String getIme() { return ime; }
     public Ekipa getEkipa() { return ekipa; }
