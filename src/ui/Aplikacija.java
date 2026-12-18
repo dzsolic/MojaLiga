@@ -13,7 +13,6 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Collections;
 
-// Zajedničko stanje aplikacije (podaci, prijavljeni korisnik, postavke)
 public class Aplikacija {
     public static Podaci podaci;
     public static Autentifikacija auth;
@@ -41,7 +40,6 @@ public class Aplikacija {
         }
     }
 
-    // Prevod: prvi tekst je bosanski, drugi engleski
     public static String t(String bs, String en) {
         return "en".equals(podaci.getJezik()) ? en : bs;
     }
@@ -67,7 +65,6 @@ public class Aplikacija {
         return i;
     }
 
-    // Boje i veličina teksta iz postavki
     public static void primijeniTemu() {
         boolean tamna = podaci.isTamna();
         Color bg = tamna ? new Color(40, 44, 48) : new Color(238, 242, 240);

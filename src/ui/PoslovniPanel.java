@@ -10,34 +10,43 @@ import java.util.List;
 public class PoslovniPanel extends JPanel {
 
     public PoslovniPanel() {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        setLayout(new BorderLayout(16, 16));
+        setBackground(UIStil.pozadina());
+        setBorder(BorderFactory.createEmptyBorder(20, 22, 20, 22));
         Korisnik k = Aplikacija.korisnik();
 
         JLabel naslov = new JLabel(Aplikacija.t("Poslovni profil", "Business profile"));
         naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 24f));
+        naslov.setForeground(UIStil.tekst());
         add(naslov, BorderLayout.NORTH);
 
         if (!k.isOrganizator()) {
-            add(new JLabel(Aplikacija.t("Poslovni profil je dostupan samo organizatorima.",
-                    "The business profile is only available to organizers.")), BorderLayout.CENTER);
+            UIStil.Kartica c = new UIStil.Kartica(18);
+            c.add(new JLabel(Aplikacija.t("Poslovni profil je dostupan samo organizatorima.",
+                    "The business profile is only available to organizers.")));
+            add(c, BorderLayout.CENTER);
             return;
         }
 
-        JTextField klub = new JTextField(k.getNazivKluba());
+        JTextField klub = UIStil.stilizujPolje(new JTextField(k.getNazivKluba()));
         JTextArea usluge = new JTextArea(k.getUsluge(), 4, 20);
+        usluge.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
         JTextArea billing = new JTextArea(k.getBilling(), 4, 20);
-        JButton sacuvaj = new JButton(Aplikacija.t("Sačuvaj", "Save"));
+        billing.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
+        UIStil.Dugme sacuvaj = UIStil.primarno(Aplikacija.t("Sačuvaj", "Save"));
 
-        JPanel forma = new JPanel(new GridLayout(0, 1, 5, 5));
+        UIStil.Kartica forma = new UIStil.Kartica(18);
+        forma.setLayout(new GridLayout(0, 1, 8, 8));
         forma.add(new JLabel(Aplikacija.t("Naziv kluba / sale / igraonice", "Club / venue name")));
         forma.add(klub);
-        forma.add(new JLabel(Aplikacija.t("Lista usluga (npr. organizacija turnira, najam termina)",
-                "Services (e.g. tournament organization, venue rental)")));
-        forma.add(new JScrollPane(usluge));
-        forma.add(new JLabel(Aplikacija.t("Billing: podaci za naplatu i evidencija kotizacija",
-                "Billing details and entry fee records")));
-        forma.add(new JScrollPane(billing));
+        forma.add(new JLabel(Aplikacija.t("Lista usluga", "Services")));
+        JScrollPane s1 = new JScrollPane(usluge);
+        s1.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
+        forma.add(s1);
+        forma.add(new JLabel(Aplikacija.t("Billing: podaci za naplatu i kotizacije", "Billing details")));
+        JScrollPane s2 = new JScrollPane(billing);
+        s2.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
+        forma.add(s2);
         forma.add(sacuvaj);
 
         sacuvaj.addActionListener(e -> {
@@ -48,7 +57,6 @@ public class PoslovniPanel extends JPanel {
             Aplikacija.poruka(Aplikacija.t("Podaci su sačuvani.", "Changes saved."));
         });
 
-        // historija turnira
         List<String> historija = new ArrayList<>();
         for (Turnir t : Aplikacija.podaci.getTurniri()) {
             Ekipa p = Aplikacija.pobjednik(t);
@@ -56,11 +64,21 @@ public class PoslovniPanel extends JPanel {
                     + (p == null ? Aplikacija.t("u toku", "in progress")
                     : Aplikacija.t("pobjednik: ", "winner: ") + p));
         }
-        JPanel hist = new JPanel(new BorderLayout());
-        hist.setBorder(BorderFactory.createTitledBorder(Aplikacija.t("Historija turnira", "Tournament history")));
-        hist.add(new JScrollPane(new JList<>(historija.toArray(new String[0]))), BorderLayout.CENTER);
+        JList<String> hLista = new JList<>(historija.toArray(new String[0]));
+        UIStil.stilizujListu(hLista);
+        JScrollPane s3 = new JScrollPane(hLista);
+        s3.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
 
-        JPanel centar = new JPanel(new GridLayout(1, 2, 20, 10));
+        UIStil.Kartica hist = new UIStil.Kartica(18);
+        hist.setLayout(new BorderLayout(10, 10));
+        JLabel hNaslov = new JLabel(Aplikacija.t("Historija turnira", "Tournament history"));
+        hNaslov.setFont(hNaslov.getFont().deriveFont(Font.BOLD, 16f));
+        hNaslov.setForeground(UIStil.tekst());
+        hist.add(hNaslov, BorderLayout.NORTH);
+        hist.add(s3, BorderLayout.CENTER);
+
+        JPanel centar = new JPanel(new GridLayout(1, 2, 16, 16));
+        centar.setOpaque(false);
         centar.add(forma);
         centar.add(hist);
         add(centar, BorderLayout.CENTER);

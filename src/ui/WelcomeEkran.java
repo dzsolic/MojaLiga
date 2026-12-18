@@ -9,10 +9,13 @@ public class WelcomeEkran extends JFrame {
     public WelcomeEkran() {
         setTitle("MojaLiga");
         setIconImage(Aplikacija.ikona());
-        setSize(700, 450);
+        setSize(720, 480);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLayout(new BorderLayout(10, 10));
+
+        JPanel pozadina = new JPanel(new BorderLayout(16, 16));
+        pozadina.setBackground(UIStil.pozadina());
+        pozadina.setBorder(BorderFactory.createEmptyBorder(24, 28, 20, 28));
 
         String[][] slajdovi = {
                 {Aplikacija.t("Napravi turnir", "Create a tournament"),
@@ -28,22 +31,32 @@ public class WelcomeEkran extends JFrame {
 
         CardLayout kartice = new CardLayout();
         JPanel centar = new JPanel(kartice);
+        centar.setOpaque(false);
+
         for (int i = 0; i < slajdovi.length; i++) {
-            JLabel l = new JLabel("<html><div style='text-align:center;width:420px'>"
-                    + "<h1>" + slajdovi[i][0] + "</h1><p>" + slajdovi[i][1] + "</p></div></html>",
+            UIStil.Kartica k = new UIStil.Kartica(22);
+            k.setLayout(new GridBagLayout());
+            JLabel l = new JLabel("<html><div style='text-align:center;width:440px'>"
+                    + "<h1 style='margin-bottom:10px;'>" + slajdovi[i][0] + "</h1>"
+                    + "<p style='font-size:14px;'>" + slajdovi[i][1] + "</p></div></html>",
                     SwingConstants.CENTER);
-            centar.add(l, "s" + i);
+            l.setForeground(UIStil.tekst());
+            k.add(l);
+            centar.add(k, "s" + i);
         }
 
         JLabel tacke = new JLabel("", SwingConstants.CENTER);
-        JButton nazad = new JButton(Aplikacija.t("Nazad", "Back"));
-        JButton dalje = new JButton(Aplikacija.t("Dalje", "Next"));
-        JButton preskoci = new JButton(Aplikacija.t("Preskoči", "Skip"));
+        tacke.setForeground(UIStil.PRIMARNA);
+        tacke.setFont(tacke.getFont().deriveFont(18f));
+
+        UIStil.Dugme nazad = UIStil.sekundarno(Aplikacija.t("Nazad", "Back"));
+        UIStil.Dugme dalje = UIStil.primarno(Aplikacija.t("Dalje", "Next"));
+        UIStil.Dugme preskoci = UIStil.sekundarno(Aplikacija.t("Preskoči", "Skip"));
 
         Runnable osvjezi = () -> {
             kartice.show(centar, "s" + trenutni);
             StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < slajdovi.length; i++) sb.append(i == trenutni ? "● " : "○ ");
+            for (int i = 0; i < slajdovi.length; i++) sb.append(i == trenutni ? "●  " : "○  ");
             tacke.setText(sb.toString());
             nazad.setEnabled(trenutni > 0);
             dalje.setText(trenutni == slajdovi.length - 1
@@ -52,26 +65,24 @@ public class WelcomeEkran extends JFrame {
 
         nazad.addActionListener(e -> { trenutni--; osvjezi.run(); });
         dalje.addActionListener(e -> {
-            if (trenutni == slajdovi.length - 1) {
-                otvoriLogin();
-            } else {
-                trenutni++;
-                osvjezi.run();
-            }
+            if (trenutni == slajdovi.length - 1) otvoriLogin();
+            else { trenutni++; osvjezi.run(); }
         });
         preskoci.addActionListener(e -> otvoriLogin());
 
         JPanel dno = new JPanel(new BorderLayout());
-        dno.setBorder(BorderFactory.createEmptyBorder(10, 20, 15, 20));
+        dno.setOpaque(false);
         dno.add(preskoci, BorderLayout.WEST);
         dno.add(tacke, BorderLayout.CENTER);
-        JPanel desno = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+        JPanel desno = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        desno.setOpaque(false);
         desno.add(nazad);
         desno.add(dalje);
         dno.add(desno, BorderLayout.EAST);
 
-        add(centar, BorderLayout.CENTER);
-        add(dno, BorderLayout.SOUTH);
+        pozadina.add(centar, BorderLayout.CENTER);
+        pozadina.add(dno, BorderLayout.SOUTH);
+        setContentPane(pozadina);
         osvjezi.run();
     }
 

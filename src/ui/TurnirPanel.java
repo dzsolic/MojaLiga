@@ -20,12 +20,10 @@ public class TurnirPanel extends JPanel {
     private final Strijelci strijelciSvc = new Strijelci();
     private final JLabel status = new JLabel(" ");
 
-    // liga
     private DefaultTableModel tabelaModel, rasporedModel;
     private JTable rasporedTabela;
     private JSpinner golD, golG;
 
-    // kup
     private DefaultTableModel kupModel;
     private JTable kupTabela;
     private final List<KupPar> kupRedovi = new ArrayList<>();
@@ -36,7 +34,6 @@ public class TurnirPanel extends JPanel {
     private JCheckBox uvOdigran;
     private JComboBox<Object> penaliBox;
 
-    // strijelci
     private DefaultTableModel strijelciModel;
     private JTable strijelciTabela;
     private final List<Strijelac> strijelciRedovi = new ArrayList<>();
@@ -44,15 +41,19 @@ public class TurnirPanel extends JPanel {
     public TurnirPanel(GlavniProzor glavni, Turnir turnir) {
         this.glavni = glavni;
         this.turnir = turnir;
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        setLayout(new BorderLayout(14, 14));
+        setBackground(UIStil.pozadina());
+        setBorder(BorderFactory.createEmptyBorder(20, 22, 20, 22));
 
-        JButton nazad = new JButton("← " + Aplikacija.t("Nazad", "Back"));
+        UIStil.Dugme nazad = UIStil.sekundarno("← " + Aplikacija.t("Nazad", "Back"));
         nazad.addActionListener(e -> glavni.prikaziDashboard());
-        JLabel naslov = new JLabel("  " + turnir.getNaziv() + " - " + turnir.getSport()
+        JLabel naslov = new JLabel("   " + turnir.getNaziv() + " - " + turnir.getSport()
                 + (turnir.isKup() ? " (kup)" : " (liga)"));
         naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 22f));
+        naslov.setForeground(UIStil.tekst());
+
         JPanel vrh = new JPanel(new BorderLayout());
+        vrh.setOpaque(false);
         vrh.add(nazad, BorderLayout.WEST);
         vrh.add(naslov, BorderLayout.CENTER);
 
@@ -64,6 +65,9 @@ public class TurnirPanel extends JPanel {
             tabovi.add(Aplikacija.t("Raspored", "Fixtures"), napraviRasporedTab());
         }
         tabovi.add(Aplikacija.t("Strijelci", "Top scorers"), napraviStrijelciTab());
+
+        status.setFont(status.getFont().deriveFont(Font.BOLD, 15f));
+        status.setForeground(UIStil.PRIMARNA);
 
         add(vrh, BorderLayout.NORTH);
         add(tabovi, BorderLayout.CENTER);
@@ -88,11 +92,13 @@ public class TurnirPanel extends JPanel {
         return turnir.getSport().equals("Košarka") || turnir.getSport().equals("Stoni tenis");
     }
 
-    // ---------- LIGA ----------
-
     private JComponent napraviTabelaTab() {
         tabelaModel = model("#", Aplikacija.t("Ekipa", "Team"), "OU", "P", "N", "I", "GD", "GP", "GR", "Bod");
-        return new JScrollPane(new JTable(tabelaModel));
+        JTable t = new JTable(tabelaModel);
+        UIStil.stilizujTabelu(t);
+        JScrollPane s = new JScrollPane(t);
+        s.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
+        return s;
     }
 
     private JComponent napraviRasporedTab() {
@@ -100,9 +106,11 @@ public class TurnirPanel extends JPanel {
                 Aplikacija.t("Gost", "Away"), Aplikacija.t("Rezultat", "Result"));
         rasporedTabela = new JTable(rasporedModel);
         rasporedTabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        UIStil.stilizujTabelu(rasporedTabela);
+
         golD = brojac();
         golG = brojac();
-        JButton sacuvaj = new JButton(Aplikacija.t("Sačuvaj rezultat", "Save result"));
+        UIStil.Dugme sacuvaj = UIStil.primarno(Aplikacija.t("Sačuvaj rezultat", "Save result"));
 
         rasporedTabela.getSelectionModel().addListSelectionListener(e -> {
             int r = rasporedTabela.getSelectedRow();
@@ -129,7 +137,8 @@ public class TurnirPanel extends JPanel {
             osvjezi();
         });
 
-        JPanel forma = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        UIStil.Kartica forma = new UIStil.Kartica(14);
+        forma.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
         forma.add(new JLabel(Aplikacija.t("Rezultat:", "Result:")));
         forma.add(golD);
         forma.add(new JLabel(":"));
@@ -140,8 +149,11 @@ public class TurnirPanel extends JPanel {
             golG.setEnabled(false);
             sacuvaj.setEnabled(false);
         }
-        JPanel p = new JPanel(new BorderLayout(5, 5));
-        p.add(new JScrollPane(rasporedTabela), BorderLayout.CENTER);
+        JPanel p = new JPanel(new BorderLayout(10, 10));
+        p.setOpaque(false);
+        JScrollPane s = new JScrollPane(rasporedTabela);
+        s.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
+        p.add(s, BorderLayout.CENTER);
         p.add(forma, BorderLayout.SOUTH);
         return p;
     }
@@ -165,14 +177,13 @@ public class TurnirPanel extends JPanel {
         }
     }
 
-    // ---------- KUP ----------
-
     private JComponent napraviKupTab() {
         kupModel = model(Aplikacija.t("Kolo", "Round"), Aplikacija.t("Par", "Pair"),
                 Aplikacija.t("Prva utakmica", "First leg"), Aplikacija.t("Uzvrat", "Second leg"),
                 Aplikacija.t("Ukupno", "Aggregate"), Aplikacija.t("Prolazi", "Advances"));
         kupTabela = new JTable(kupModel);
         kupTabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        UIStil.stilizujTabelu(kupTabela);
 
         prvaD = brojac();
         prvaG = brojac();
@@ -180,8 +191,8 @@ public class TurnirPanel extends JPanel {
         uvG = brojac();
         uvOdigran = new JCheckBox(Aplikacija.t("Uzvrat odigran", "Second leg played"));
         penaliBox = new JComboBox<>();
-        JButton sacuvaj = new JButton(Aplikacija.t("Sačuvaj rezultat", "Save result"));
-        JButton sljedece = new JButton(Aplikacija.t("Izvuci sljedeće kolo", "Draw next round"));
+        UIStil.Dugme sacuvaj = UIStil.primarno(Aplikacija.t("Sačuvaj rezultat", "Save result"));
+        UIStil.Dugme sljedece = UIStil.sekundarno(Aplikacija.t("Izvuci sljedeće kolo", "Draw next round"));
 
         kupTabela.getSelectionModel().addListSelectionListener(e -> ucitajPar());
         sacuvaj.addActionListener(e -> sacuvajPar());
@@ -198,38 +209,42 @@ public class TurnirPanel extends JPanel {
         });
 
         JPanel red1 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        red1.add(prvaLabel);
-        red1.add(prvaD);
-        red1.add(new JLabel(":"));
-        red1.add(prvaG);
+        red1.setOpaque(false);
+        red1.add(prvaLabel); red1.add(prvaD); red1.add(new JLabel(":")); red1.add(prvaG);
+
         JPanel red2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        red2.add(uvLabel);
-        red2.add(uvD);
-        red2.add(new JLabel(":"));
-        red2.add(uvG);
-        red2.add(uvOdigran);
+        red2.setOpaque(false);
+        red2.add(uvLabel); red2.add(uvD); red2.add(new JLabel(":")); red2.add(uvG); red2.add(uvOdigran);
+
         JPanel red3 = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        red3.setOpaque(false);
         red3.add(new JLabel(Aplikacija.t("Ako je ukupno neriješeno, pobjednik (penali/produžetak):",
                 "If the aggregate is level, winner (penalties/extra time):")));
         red3.add(penaliBox);
-        JPanel red4 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        red4.add(sacuvaj);
-        red4.add(sljedece);
-        JPanel forma = new JPanel();
+
+        JPanel red4 = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        red4.setOpaque(false);
+        red4.add(sacuvaj); red4.add(sljedece);
+
+        UIStil.Kartica forma = new UIStil.Kartica(14);
         forma.setLayout(new BoxLayout(forma, BoxLayout.Y_AXIS));
         forma.add(red1);
         if (turnir.isUzvratne()) forma.add(red2);
         forma.add(red3);
         forma.add(red4);
         forma.add(kupInfo);
+
         if (!uredjuje) {
             for (Component c : new Component[]{prvaD, prvaG, uvD, uvG, uvOdigran, penaliBox, sacuvaj, sljedece}) {
                 c.setEnabled(false);
             }
         }
 
-        JPanel p = new JPanel(new BorderLayout(5, 5));
-        p.add(new JScrollPane(kupTabela), BorderLayout.CENTER);
+        JPanel p = new JPanel(new BorderLayout(10, 10));
+        p.setOpaque(false);
+        JScrollPane s = new JScrollPane(kupTabela);
+        s.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
+        p.add(s, BorderLayout.CENTER);
         p.add(forma, BorderLayout.SOUTH);
         return p;
     }
@@ -314,18 +329,18 @@ public class TurnirPanel extends JPanel {
         }
     }
 
-    // ---------- STRIJELCI ----------
-
     private JComponent napraviStrijelciTab() {
         strijelciModel = model("#", Aplikacija.t("Igrač", "Player"), Aplikacija.t("Ekipa", "Team"),
                 Aplikacija.t("Golovi", "Goals"));
         strijelciTabela = new JTable(strijelciModel);
         strijelciTabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        UIStil.stilizujTabelu(strijelciTabela);
 
         JTextField ime = new JTextField(14);
+        UIStil.stilizujPolje(ime);
         JComboBox<Ekipa> ekipaBox = new JComboBox<>(turnir.getEkipe().toArray(new Ekipa[0]));
-        JButton plus = new JButton("+ " + Aplikacija.t("Gol", "Goal"));
-        JButton minus = new JButton("- " + Aplikacija.t("Gol", "Goal"));
+        UIStil.Dugme plus = UIStil.primarno("+ " + Aplikacija.t("Gol", "Goal"));
+        UIStil.Dugme minus = UIStil.opasno("- " + Aplikacija.t("Gol", "Goal"));
 
         plus.addActionListener(e -> {
             String i = ime.getText().trim();
@@ -346,7 +361,8 @@ public class TurnirPanel extends JPanel {
             osvjezi();
         });
 
-        JPanel forma = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        UIStil.Kartica forma = new UIStil.Kartica(14);
+        forma.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
         forma.add(new JLabel(Aplikacija.t("Igrač:", "Player:")));
         forma.add(ime);
         forma.add(ekipaBox);
@@ -358,8 +374,11 @@ public class TurnirPanel extends JPanel {
             plus.setEnabled(false);
             minus.setEnabled(false);
         }
-        JPanel p = new JPanel(new BorderLayout(5, 5));
-        p.add(new JScrollPane(strijelciTabela), BorderLayout.CENTER);
+        JPanel p = new JPanel(new BorderLayout(10, 10));
+        p.setOpaque(false);
+        JScrollPane s = new JScrollPane(strijelciTabela);
+        s.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
+        p.add(s, BorderLayout.CENTER);
         p.add(forma, BorderLayout.SOUTH);
         return p;
     }
@@ -373,8 +392,6 @@ public class TurnirPanel extends JPanel {
             strijelciModel.addRow(new Object[]{i++, s.getIme(), s.getEkipa(), s.getGolovi()});
         }
     }
-
-    // ---------- zajedničko ----------
 
     private void osvjezi() {
         if (turnir.isKup()) osvjeziKup();

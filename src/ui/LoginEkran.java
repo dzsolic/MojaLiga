@@ -12,26 +12,37 @@ public class LoginEkran extends JFrame {
     public LoginEkran() {
         setTitle("MojaLiga - " + Aplikacija.t("Prijava", "Login"));
         setIconImage(Aplikacija.ikona());
-        setSize(420, 380);
+        setSize(480, 480);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        JPanel p = new JPanel(new GridLayout(0, 1, 8, 8));
-        p.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
+        JPanel pozadina = new JPanel(new GridBagLayout());
+        pozadina.setBackground(UIStil.pozadina());
+
+        UIStil.Kartica kartica = new UIStil.Kartica(22);
+        kartica.setLayout(new GridLayout(0, 1, 8, 10));
+        kartica.setPreferredSize(new Dimension(360, 380));
 
         JLabel naslov = new JLabel(Aplikacija.t("Prijava", "Login"), SwingConstants.CENTER);
         naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 26f));
-        JButton prijavi = new JButton(Aplikacija.t("Prijavi se", "Log in"));
-        JButton registruj = new JButton(Aplikacija.t("Registruj se", "Register"));
+        naslov.setForeground(UIStil.tekst());
 
-        p.add(naslov);
-        p.add(new JLabel(Aplikacija.t("Korisničko ime", "Username")));
-        p.add(korisnickoIme);
-        p.add(new JLabel(Aplikacija.t("Lozinka", "Password")));
-        p.add(lozinka);
-        p.add(prijavi);
-        p.add(registruj);
-        add(p);
+        UIStil.stilizujPolje(korisnickoIme);
+        UIStil.stilizujPolje(lozinka);
+
+        UIStil.Dugme prijavi = UIStil.primarno(Aplikacija.t("Prijavi se", "Log in"));
+        UIStil.Dugme registruj = UIStil.sekundarno(Aplikacija.t("Registruj se", "Register"));
+
+        kartica.add(naslov);
+        kartica.add(new JLabel(Aplikacija.t("Korisničko ime", "Username")));
+        kartica.add(korisnickoIme);
+        kartica.add(new JLabel(Aplikacija.t("Lozinka", "Password")));
+        kartica.add(lozinka);
+        kartica.add(prijavi);
+        kartica.add(registruj);
+
+        pozadina.add(kartica);
+        add(pozadina);
 
         prijavi.addActionListener(e -> prijava());
         lozinka.addActionListener(e -> prijava());

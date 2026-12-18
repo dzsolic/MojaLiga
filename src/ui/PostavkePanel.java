@@ -8,12 +8,14 @@ import java.awt.*;
 public class PostavkePanel extends JPanel {
 
     public PostavkePanel(GlavniProzor glavni) {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        setLayout(new BorderLayout(16, 16));
+        setBackground(UIStil.pozadina());
+        setBorder(BorderFactory.createEmptyBorder(20, 22, 20, 22));
         Podaci p = Aplikacija.podaci;
 
         JLabel naslov = new JLabel(Aplikacija.t("Postavke", "Settings"));
         naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 24f));
+        naslov.setForeground(UIStil.tekst());
         add(naslov, BorderLayout.NORTH);
 
         JComboBox<String> jezik = new JComboBox<>(new String[]{"Bosanski", "English"});
@@ -21,13 +23,17 @@ public class PostavkePanel extends JPanel {
         JComboBox<String> tema = new JComboBox<>(new String[]{
                 Aplikacija.t("Svijetla", "Light"), Aplikacija.t("Tamna", "Dark")});
         tema.setSelectedIndex(p.isTamna() ? 1 : 0);
+
         JSlider velicina = new JSlider(11, 24, p.getVelicinaTeksta());
+        velicina.setOpaque(false);
         velicina.setMajorTickSpacing(3);
         velicina.setPaintTicks(true);
         velicina.setPaintLabels(true);
-        JButton primijeni = new JButton(Aplikacija.t("Primijeni", "Apply"));
 
-        JPanel forma = new JPanel(new GridLayout(0, 2, 10, 15));
+        UIStil.Dugme primijeni = UIStil.primarno(Aplikacija.t("Primijeni", "Apply"));
+
+        UIStil.Kartica forma = new UIStil.Kartica(18);
+        forma.setLayout(new GridLayout(0, 2, 12, 18));
         forma.add(new JLabel(Aplikacija.t("Jezik", "Language")));
         forma.add(jezik);
         forma.add(new JLabel(Aplikacija.t("Boja teme", "Theme")));
@@ -48,6 +54,7 @@ public class PostavkePanel extends JPanel {
         });
 
         JPanel omot = new JPanel(new BorderLayout());
+        omot.setOpaque(false);
         omot.add(forma, BorderLayout.NORTH);
         add(omot, BorderLayout.CENTER);
     }

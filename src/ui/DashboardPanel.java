@@ -11,8 +11,9 @@ import java.util.List;
 public class DashboardPanel extends JPanel {
 
     public DashboardPanel(GlavniProzor glavni) {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        setLayout(new BorderLayout(16, 16));
+        setBackground(UIStil.pozadina());
+        setBorder(BorderFactory.createEmptyBorder(20, 22, 20, 22));
 
         List<Turnir> turniri = Aplikacija.podaci.getTurniri();
         int aktivni = 0, ekipe = 0;
@@ -21,30 +22,42 @@ public class DashboardPanel extends JPanel {
             ekipe += t.getEkipe().size();
         }
 
-        JLabel pozdrav = new JLabel(Aplikacija.t("Zdravo, ", "Hello, ")
-                + Aplikacija.korisnik().getIme() + "!");
+        JLabel pozdrav = new JLabel(Aplikacija.t("Zdravo, ", "Hello, ") + Aplikacija.korisnik().getIme() + "!");
         pozdrav.setFont(pozdrav.getFont().deriveFont(Font.BOLD, 26f));
+        pozdrav.setForeground(UIStil.tekst());
 
-        JPanel kartice = new JPanel(new GridLayout(1, 3, 10, 10));
-        kartice.add(kartica(String.valueOf(aktivni), Aplikacija.t("aktivnih turnira", "active tournaments")));
-        kartice.add(kartica(String.valueOf(turniri.size()), Aplikacija.t("ukupno turnira", "total tournaments")));
-        kartice.add(kartica(String.valueOf(ekipe), Aplikacija.t("ekipa/igrača", "teams/players")));
+        JPanel kartice = new JPanel(new GridLayout(1, 3, 14, 14));
+        kartice.setOpaque(false);
+        kartice.add(statKartica(String.valueOf(aktivni), Aplikacija.t("Aktivnih turnira", "Active tournaments")));
+        kartice.add(statKartica(String.valueOf(turniri.size()), Aplikacija.t("Ukupno turnira", "Total tournaments")));
+        kartice.add(statKartica(String.valueOf(ekipe), Aplikacija.t("Ekipa / igrača", "Teams / players")));
 
-        JPanel vrh = new JPanel(new BorderLayout(10, 10));
+        JPanel vrh = new JPanel(new BorderLayout(12, 12));
+        vrh.setOpaque(false);
         vrh.add(pozdrav, BorderLayout.NORTH);
         vrh.add(kartice, BorderLayout.CENTER);
         add(vrh, BorderLayout.NORTH);
 
-        // lijevo: lista turnira
+        // Lijevo: lista turnira u zaobljenoj kartici
         JList<Turnir> lista = new JList<>(turniri.toArray(new Turnir[0]));
-        JPanel lijevo = new JPanel(new BorderLayout(5, 5));
-        lijevo.setBorder(BorderFactory.createTitledBorder(Aplikacija.t("Moji turniri", "My tournaments")));
-        lijevo.add(new JScrollPane(lista), BorderLayout.CENTER);
+        UIStil.stilizujListu(lista);
+        JScrollPane scroll = new JScrollPane(lista);
+        scroll.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
 
-        JButton otvori = new JButton(Aplikacija.t("Otvori", "Open"));
-        JButton novi = new JButton("+ " + Aplikacija.t("Novi turnir", "New tournament"));
-        JButton obrisi = new JButton(Aplikacija.t("Obriši", "Delete"));
-        JPanel dugmad = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        UIStil.Kartica lijevo = new UIStil.Kartica(18);
+        lijevo.setLayout(new BorderLayout(10, 10));
+        JLabel naslovTurnira = new JLabel(Aplikacija.t("Moji turniri", "My tournaments"));
+        naslovTurnira.setFont(naslovTurnira.getFont().deriveFont(Font.BOLD, 16f));
+        naslovTurnira.setForeground(UIStil.tekst());
+        lijevo.add(naslovTurnira, BorderLayout.NORTH);
+        lijevo.add(scroll, BorderLayout.CENTER);
+
+        UIStil.Dugme otvori = UIStil.primarno(Aplikacija.t("Otvori", "Open"));
+        UIStil.Dugme novi = UIStil.sekundarno("+ " + Aplikacija.t("Novi turnir", "New tournament"));
+        UIStil.Dugme obrisi = UIStil.opasno(Aplikacija.t("Obriši", "Delete"));
+
+        JPanel dugmad = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        dugmad.setOpaque(false);
         dugmad.add(otvori);
         if (Aplikacija.organizator()) {
             dugmad.add(novi);
@@ -77,33 +90,45 @@ public class DashboardPanel extends JPanel {
             }
         });
 
-        // desno: naredne utakmice i zadnji rezultati
-        JPanel desno = new JPanel(new GridLayout(2, 1, 10, 10));
-        desno.add(listaPanel(Aplikacija.t("Naredne utakmice", "Upcoming matches"), naredne(turniri)));
-        desno.add(listaPanel(Aplikacija.t("Zadnji rezultati", "Latest results"), zadnji(turniri)));
+        // Desno: naredne utakmice i zadnji rezultati
+        JPanel desno = new JPanel(new GridLayout(2, 1, 14, 14));
+        desno.setOpaque(false);
+        desno.add(listaKartica(Aplikacija.t("Naredne utakmice", "Upcoming matches"), naredne(turniri)));
+        desno.add(listaKartica(Aplikacija.t("Zadnji rezultati", "Latest results"), zadnji(turniri)));
 
-        JPanel centar = new JPanel(new GridLayout(1, 2, 10, 10));
+        JPanel centar = new JPanel(new GridLayout(1, 2, 14, 14));
+        centar.setOpaque(false);
         centar.add(lijevo);
         centar.add(desno);
         add(centar, BorderLayout.CENTER);
     }
 
-    private JPanel kartica(String broj, String opis) {
-        JPanel p = new JPanel(new GridLayout(0, 1));
-        p.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Color.GRAY),
-                BorderFactory.createEmptyBorder(10, 15, 10, 15)));
+    private JPanel statKartica(String broj, String opis) {
+        UIStil.Kartica p = new UIStil.Kartica(18);
+        p.setLayout(new GridLayout(0, 1, 0, 4));
         JLabel b = new JLabel(broj);
-        b.setFont(b.getFont().deriveFont(Font.BOLD, 32f));
+        b.setFont(b.getFont().deriveFont(Font.BOLD, 34f));
+        b.setForeground(UIStil.PRIMARNA);
+        JLabel o = new JLabel(opis);
+        o.setForeground(UIStil.tekstSivi());
         p.add(b);
-        p.add(new JLabel(opis));
+        p.add(o);
         return p;
     }
 
-    private JPanel listaPanel(String naslov, List<String> stavke) {
-        JPanel p = new JPanel(new BorderLayout());
-        p.setBorder(BorderFactory.createTitledBorder(naslov));
-        p.add(new JScrollPane(new JList<>(stavke.toArray(new String[0]))), BorderLayout.CENTER);
+    private JPanel listaKartica(String naslov, List<String> stavke) {
+        UIStil.Kartica p = new UIStil.Kartica(18);
+        p.setLayout(new BorderLayout(8, 8));
+        JLabel n = new JLabel(naslov);
+        n.setFont(n.getFont().deriveFont(Font.BOLD, 16f));
+        n.setForeground(UIStil.tekst());
+        p.add(n, BorderLayout.NORTH);
+
+        JList<String> l = new JList<>(stavke.toArray(new String[0]));
+        UIStil.stilizujListu(l);
+        JScrollPane s = new JScrollPane(l);
+        s.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
+        p.add(s, BorderLayout.CENTER);
         return p;
     }
 

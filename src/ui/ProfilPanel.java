@@ -8,23 +8,26 @@ import java.awt.*;
 public class ProfilPanel extends JPanel {
 
     public ProfilPanel() {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        setLayout(new BorderLayout(16, 16));
+        setBackground(UIStil.pozadina());
+        setBorder(BorderFactory.createEmptyBorder(20, 22, 20, 22));
         Korisnik k = Aplikacija.korisnik();
 
         JLabel naslov = new JLabel(Aplikacija.t("Moj profil", "My profile"));
         naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 24f));
+        naslov.setForeground(UIStil.tekst());
         add(naslov, BorderLayout.NORTH);
 
-        JTextField ime = new JTextField(k.getIme());
-        JTextField prezime = new JTextField(k.getPrezime());
-        JTextField email = new JTextField(k.getEmail());
+        JTextField ime = UIStil.stilizujPolje(new JTextField(k.getIme()));
+        JTextField prezime = UIStil.stilizujPolje(new JTextField(k.getPrezime()));
+        JTextField email = UIStil.stilizujPolje(new JTextField(k.getEmail()));
         JComboBox<String> sport = new JComboBox<>(new String[]{"-", "Mali fudbal", "Fudbal", "Košarka",
                 "Stoni tenis", "E-sport (FIFA)"});
         sport.setSelectedItem(k.getOmiljeniSport().isEmpty() ? "-" : k.getOmiljeniSport());
-        JButton sacuvaj = new JButton(Aplikacija.t("Sačuvaj izmjene", "Save changes"));
+        UIStil.Dugme sacuvaj = UIStil.primarno(Aplikacija.t("Sačuvaj izmjene", "Save changes"));
 
-        JPanel forma = new JPanel(new GridLayout(0, 2, 10, 10));
+        UIStil.Kartica forma = new UIStil.Kartica(18);
+        forma.setLayout(new GridLayout(0, 2, 12, 12));
         forma.add(new JLabel(Aplikacija.t("Korisničko ime", "Username")));
         forma.add(new JLabel(k.getKorisnickoIme() + (k.isOrganizator() ? "  (organizator)" : "")));
         forma.add(new JLabel(Aplikacija.t("Ime", "First name")));
@@ -47,18 +50,26 @@ public class ProfilPanel extends JPanel {
             Aplikacija.poruka(Aplikacija.t("Podaci su sačuvani.", "Changes saved."));
         });
 
-        // promjena lozinke
         JPasswordField stara = new JPasswordField();
+        UIStil.stilizujPolje(stara);
         JPasswordField nova = new JPasswordField();
-        JButton promijeni = new JButton(Aplikacija.t("Promijeni lozinku", "Change password"));
-        JPanel lozinka = new JPanel(new GridLayout(0, 2, 10, 10));
-        lozinka.setBorder(BorderFactory.createTitledBorder(Aplikacija.t("Lozinka", "Password")));
+        UIStil.stilizujPolje(nova);
+        UIStil.Dugme promijeni = UIStil.sekundarno(Aplikacija.t("Promijeni lozinku", "Change password"));
+
+        UIStil.Kartica lozinka = new UIStil.Kartica(18);
+        lozinka.setLayout(new GridLayout(0, 2, 12, 12));
+        JLabel lozNaslov = new JLabel(Aplikacija.t("Promjena lozinke", "Change password"));
+        lozNaslov.setFont(lozNaslov.getFont().deriveFont(Font.BOLD, 16f));
+        lozNaslov.setForeground(UIStil.tekst());
+        lozinka.add(lozNaslov);
+        lozinka.add(new JLabel(""));
         lozinka.add(new JLabel(Aplikacija.t("Stara lozinka", "Old password")));
         lozinka.add(stara);
         lozinka.add(new JLabel(Aplikacija.t("Nova lozinka (min. 6 znakova)", "New password (min. 6 characters)")));
         lozinka.add(nova);
         lozinka.add(new JLabel(""));
         lozinka.add(promijeni);
+
         promijeni.addActionListener(e -> {
             boolean ok = Aplikacija.auth.promijeniLozinku(k, new String(stara.getPassword()),
                     new String(nova.getPassword()));
@@ -73,10 +84,13 @@ public class ProfilPanel extends JPanel {
             }
         });
 
-        JPanel sredina = new JPanel(new GridLayout(2, 1, 10, 20));
+        JPanel sredina = new JPanel(new GridLayout(2, 1, 16, 16));
+        sredina.setOpaque(false);
         sredina.add(forma);
         sredina.add(lozinka);
+
         JPanel omot = new JPanel(new BorderLayout());
+        omot.setOpaque(false);
         omot.add(sredina, BorderLayout.NORTH);
         add(omot, BorderLayout.CENTER);
     }
