@@ -208,6 +208,7 @@ public class TurnirPanel extends JPanel {
         uvG = brojac();
         uvOdigran = new JCheckBox(Aplikacija.t("Uzvrat odigran", "Second leg played"));
         penaliBox = new JComboBox<>();
+        penaliBox.setPrototypeDisplayValue("Naziv ekipe/igrača mora stati ovdje");
         UIStil.Dugme sacuvaj = UIStil.primarno(Aplikacija.t("Sačuvaj rezultat", "Save result"));
         UIStil.Dugme sljedece = UIStil.sekundarno(Aplikacija.t("Izvuci sljedeće kolo", "Draw next round"));
 
