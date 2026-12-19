@@ -26,9 +26,10 @@ public class TurnirPanel extends JPanel {
 
     private DefaultTableModel kupModel;
     private JTable kupTabela;
+    private KupPanel sema;
     private final List<KupPar> kupRedovi = new ArrayList<>();
-    private final JLabel prvaLabel = new JLabel("-");
-    private final JLabel uvLabel = new JLabel("-");
+    private final JLabel prvaLabel = new JLabel(Aplikacija.t("Izaberi par u tabeli iznad", "Select a pair in the table above"));
+    private final JLabel uvLabel = new JLabel(" ");
     private final JLabel kupInfo = new JLabel(" ");
     private JSpinner prvaD, prvaG, uvD, uvG;
     private JCheckBox uvOdigran;
@@ -45,21 +46,33 @@ public class TurnirPanel extends JPanel {
         setBackground(UIStil.pozadina());
         setBorder(BorderFactory.createEmptyBorder(20, 22, 20, 22));
 
-        UIStil.Dugme nazad = UIStil.sekundarno("← " + Aplikacija.t("Nazad", "Back"));
+        // Zeleni baner s nazivom turnira
+        UIStil.Dugme nazad = new UIStil.Dugme("← " + Aplikacija.t("Nazad", "Back"),
+                new Color(255, 255, 255, 42), new Color(255, 255, 255, 84), Color.WHITE, 14);
         nazad.addActionListener(e -> glavni.prikaziDashboard());
-        JLabel naslov = new JLabel("   " + turnir.getNaziv() + " - " + turnir.getSport()
-                + (turnir.isKup() ? " (kup)" : " (liga)"));
-        naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 22f));
-        naslov.setForeground(UIStil.tekst());
+        JLabel naslov = new JLabel(turnir.getNaziv());
+        naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 26f));
+        naslov.setForeground(Color.WHITE);
+        JLabel podnaslov = new JLabel(turnir.getSport() + "  •  " + (turnir.isKup() ? "Kup" : "Liga")
+                + "  •  " + turnir.getEkipe().size() + " " + Aplikacija.t("učesnika", "participants")
+                + (turnir.isUzvratne() ? "  •  " + Aplikacija.t("uzvratne utakmice", "return legs") : ""));
+        podnaslov.setForeground(new Color(205, 232, 219));
+        JPanel naslovi = new JPanel(new GridLayout(0, 1, 0, 4));
+        naslovi.setOpaque(false);
+        naslovi.add(naslov);
+        naslovi.add(podnaslov);
 
-        JPanel vrh = new JPanel(new BorderLayout());
-        vrh.setOpaque(false);
+        UIUkras.Gradijent vrh = new UIUkras.Gradijent(22);
+        vrh.setLayout(new BorderLayout(18, 0));
+        vrh.setBorder(BorderFactory.createEmptyBorder(18, 20, 18, 24));
         vrh.add(nazad, BorderLayout.WEST);
-        vrh.add(naslov, BorderLayout.CENTER);
+        vrh.add(naslovi, BorderLayout.CENTER);
 
         JTabbedPane tabovi = new JTabbedPane();
         if (turnir.isKup()) {
+            sema = new KupPanel(turnir);
             tabovi.add("Kup", napraviKupTab());
+            tabovi.add(Aplikacija.t("Šema", "Bracket"), sema);
         } else {
             tabovi.add(Aplikacija.t("Tabela", "Table"), napraviTabelaTab());
             tabovi.add(Aplikacija.t("Raspored", "Fixtures"), napraviRasporedTab());
@@ -67,7 +80,7 @@ public class TurnirPanel extends JPanel {
         tabovi.add(Aplikacija.t("Strijelci", "Top scorers"), napraviStrijelciTab());
 
         status.setFont(status.getFont().deriveFont(Font.BOLD, 15f));
-        status.setForeground(UIStil.PRIMARNA);
+        status.setForeground(UIStil.akcent());
 
         add(vrh, BorderLayout.NORTH);
         add(tabovi, BorderLayout.CENTER);
@@ -96,6 +109,10 @@ public class TurnirPanel extends JPanel {
         tabelaModel = model("#", Aplikacija.t("Ekipa", "Team"), "OU", "P", "N", "I", "GD", "GP", "GR", "Bod");
         JTable t = new JTable(tabelaModel);
         UIStil.stilizujTabelu(t);
+        UIUkras.rangKolona(t, 0);
+        UIUkras.centriraj(t, 2, 3, 4, 5, 6, 7);
+        UIUkras.golRazlika(t, 8);
+        UIUkras.istaknuta(t, 9);
         JScrollPane s = new JScrollPane(t);
         s.setBorder(BorderFactory.createLineBorder(UIStil.border(), 1, true));
         return s;
@@ -397,6 +414,7 @@ public class TurnirPanel extends JPanel {
         if (turnir.isKup()) osvjeziKup();
         else osvjeziLigu();
         osvjeziStrijelce();
+        if (sema != null) sema.osvjezi();
         Ekipa p = Aplikacija.pobjednik(turnir);
         status.setText(p == null ? " " : "🏆 " + Aplikacija.t("Pobjednik turnira: ", "Tournament winner: ") + p);
     }

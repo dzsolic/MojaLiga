@@ -34,19 +34,20 @@ public class WelcomeEkran extends JFrame {
         centar.setOpaque(false);
 
         for (int i = 0; i < slajdovi.length; i++) {
-            UIStil.Kartica k = new UIStil.Kartica(22);
-            k.setLayout(new GridBagLayout());
-            JLabel l = new JLabel("<html><div style='text-align:center;width:440px'>"
+            UIUkras.Gradijent k = new UIUkras.Gradijent(26);
+            k.setLayout(new BorderLayout(20, 0));
+            k.setBorder(BorderFactory.createEmptyBorder(12, 28, 12, 24));
+            k.add(new UIUkras.Ilustracija(new int[]{0, 3, 4}[i], 190, false), BorderLayout.WEST);
+            JLabel l = new JLabel("<html><div style='width:250px'>"
                     + "<h1 style='margin-bottom:10px;'>" + slajdovi[i][0] + "</h1>"
-                    + "<p style='font-size:14px;'>" + slajdovi[i][1] + "</p></div></html>",
-                    SwingConstants.CENTER);
-            l.setForeground(UIStil.tekst());
-            k.add(l);
+                    + "<p style='font-size:14px;'>" + slajdovi[i][1] + "</p></div></html>");
+            l.setForeground(Color.WHITE);
+            k.add(l, BorderLayout.CENTER);
             centar.add(k, "s" + i);
         }
 
         JLabel tacke = new JLabel("", SwingConstants.CENTER);
-        tacke.setForeground(UIStil.PRIMARNA);
+        tacke.setForeground(UIStil.akcent());
         tacke.setFont(tacke.getFont().deriveFont(18f));
 
         UIStil.Dugme nazad = UIStil.sekundarno(Aplikacija.t("Nazad", "Back"));

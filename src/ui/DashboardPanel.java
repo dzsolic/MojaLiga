@@ -22,19 +22,45 @@ public class DashboardPanel extends JPanel {
             ekipe += t.getEkipe().size();
         }
 
+        // Veliki zeleni baner s pozdravom
+        UIUkras.Gradijent hero = new UIUkras.Gradijent(22);
+        hero.setLayout(new BorderLayout(10, 0));
+        hero.setBorder(BorderFactory.createEmptyBorder(24, 30, 24, 24));
+
         JLabel pozdrav = new JLabel(Aplikacija.t("Zdravo, ", "Hello, ") + Aplikacija.korisnik().getIme() + "!");
-        pozdrav.setFont(pozdrav.getFont().deriveFont(Font.BOLD, 26f));
-        pozdrav.setForeground(UIStil.tekst());
+        pozdrav.setFont(pozdrav.getFont().deriveFont(Font.BOLD, 30f));
+        pozdrav.setForeground(Color.WHITE);
+        JLabel podnaslov = new JLabel(aktivni == 0
+                ? Aplikacija.t("Spreman za novu sezonu? Napravi prvi turnir.",
+                "Ready for a new season? Create your first tournament.")
+                : Aplikacija.t("Imaš ", "You have ") + aktivni
+                + Aplikacija.t(" aktivnih turnira. Sretno!", " active tournaments. Good luck!"));
+        podnaslov.setForeground(new Color(205, 232, 219));
+        JPanel tekst = new JPanel(new GridLayout(0, 1, 0, 6));
+        tekst.setOpaque(false);
+        tekst.add(pozdrav);
+        tekst.add(podnaslov);
+        hero.add(tekst, BorderLayout.CENTER);
+
+        if (Aplikacija.organizator()) {
+            UIStil.Dugme noviTurnir = new UIStil.Dugme("+ " + Aplikacija.t("Novi turnir", "New tournament"),
+                    Color.WHITE, new Color(222, 245, 234), UIStil.PRIMARNA, 18);
+            noviTurnir.addActionListener(e -> glavni.prikazi(new NoviTurnirPanel(glavni)));
+            JPanel d = new JPanel(new GridBagLayout());
+            d.setOpaque(false);
+            d.add(noviTurnir);
+            hero.add(d, BorderLayout.EAST);
+        }
 
         JPanel kartice = new JPanel(new GridLayout(1, 3, 14, 14));
         kartice.setOpaque(false);
-        kartice.add(statKartica(String.valueOf(aktivni), Aplikacija.t("Aktivnih turnira", "Active tournaments")));
-        kartice.add(statKartica(String.valueOf(turniri.size()), Aplikacija.t("Ukupno turnira", "Total tournaments")));
-        kartice.add(statKartica(String.valueOf(ekipe), Aplikacija.t("Ekipa / igrača", "Teams / players")));
+        kartice.add(statKartica(1, new Color(34, 150, 106), String.valueOf(aktivni), Aplikacija.t("Aktivnih turnira", "Active tournaments")));
+        kartice.add(statKartica(0, new Color(240, 150, 40), String.valueOf(turniri.size()), Aplikacija.t("Ukupno turnira", "Total tournaments")));
+        kartice.add(statKartica(2, new Color(66, 125, 225), String.valueOf(ekipe), Aplikacija.t("Ekipa / igrača", "Teams / players")));
 
-        JPanel vrh = new JPanel(new BorderLayout(12, 12));
+        JPanel vrh = new JPanel(new BorderLayout(14, 14));
         vrh.setOpaque(false);
-        vrh.add(pozdrav, BorderLayout.NORTH);
+        vrh.add(hero, BorderLayout.NORTH);
         vrh.add(kartice, BorderLayout.CENTER);
         add(vrh, BorderLayout.NORTH);
 
@@ -103,16 +129,21 @@ public class DashboardPanel extends JPanel {
         add(centar, BorderLayout.CENTER);
     }
 
-    private JPanel statKartica(String broj, String opis) {
+    private JPanel statKartica(int tip, Color boja, String broj, String opis) {
         UIStil.Kartica p = new UIStil.Kartica(18);
-        p.setLayout(new GridLayout(0, 1, 0, 4));
+        p.setLayout(new BorderLayout(14, 0));
+        p.add(new UIUkras.Bedz(tip, boja), BorderLayout.WEST);
+
         JLabel b = new JLabel(broj);
-        b.setFont(b.getFont().deriveFont(Font.BOLD, 34f));
-        b.setForeground(UIStil.PRIMARNA);
+        b.setFont(b.getFont().deriveFont(Font.BOLD, 32f));
+        b.setForeground(UIStil.tekst());
         JLabel o = new JLabel(opis);
         o.setForeground(UIStil.tekstSivi());
-        p.add(b);
-        p.add(o);
+        JPanel t = new JPanel(new GridLayout(0, 1, 0, 0));
+        t.setOpaque(false);
+        t.add(b);
+        t.add(o);
+        p.add(t, BorderLayout.CENTER);
         return p;
     }
 

@@ -8,22 +8,22 @@ public class SplashEkran extends JWindow {
     public SplashEkran() {
         setBackground(new Color(0, 0, 0, 0));
 
-        UIStil.Kartica p = new UIStil.Kartica(24);
+        UIUkras.Gradijent p = new UIUkras.Gradijent(26);
         p.setLayout(new BorderLayout(14, 14));
         p.setBorder(BorderFactory.createEmptyBorder(30, 40, 28, 40));
 
-        JLabel logo = new JLabel(new ImageIcon(Aplikacija.ikona()), SwingConstants.CENTER);
+        JComponent logo = new UIUkras.Ilustracija(1, 130, true);
         JLabel naslov = new JLabel("MojaLiga", SwingConstants.CENTER);
         naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 36f));
-        naslov.setForeground(UIStil.tekst());
+        naslov.setForeground(Color.WHITE);
 
         JLabel podnaslov = new JLabel(Aplikacija.t("Napravi turnir za svoju raju",
                 "Run a tournament for your friends"), SwingConstants.CENTER);
-        podnaslov.setForeground(UIStil.tekstSivi());
+        podnaslov.setForeground(new Color(205, 232, 219));
 
         JProgressBar traka = new JProgressBar(0, 100);
         traka.setPreferredSize(new Dimension(0, 8));
-        traka.setForeground(UIStil.PRIMARNA);
+        traka.putClientProperty("boje", new Color[]{new Color(255, 255, 255, 60), Color.WHITE});
         traka.setBackground(UIStil.border());
         traka.setBorderPainted(false);
 
@@ -50,5 +50,11 @@ public class SplashEkran extends JWindow {
             }
         });
         timer.start();
+    }
+
+    @Override
+    public void setVisible(boolean b) {
+        if (b) UIStil.stilizujSve(getContentPane());
+        super.setVisible(b);
     }
 }

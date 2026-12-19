@@ -69,4 +69,10 @@ public class RegistracijaEkran extends JDialog {
             dispose();
         });
     }
+
+    @Override
+    public void setVisible(boolean b) {
+        if (b) UIStil.stilizujSve(getContentPane());
+        super.setVisible(b);
+    }
 }

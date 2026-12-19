@@ -7,6 +7,8 @@ import java.awt.*;
 
 public class GlavniProzor extends JFrame {
     private final JPanel sadrzaj = new JPanel(new BorderLayout());
+    private final java.util.List<UIStil.Dugme> stavke = new java.util.ArrayList<>();
+    private UIStil.Dugme pocetna;
 
     public GlavniProzor() {
         setTitle("MojaLiga - " + Aplikacija.korisnik().getIme());
@@ -20,23 +22,19 @@ public class GlavniProzor extends JFrame {
         sadrzaj.setBackground(UIStil.pozadina());
 
         // Moderan bočni meni
-        JPanel meni = new JPanel();
+        UIUkras.Gradijent meni = new UIUkras.Gradijent(0);
         meni.setLayout(new BoxLayout(meni, BoxLayout.Y_AXIS));
-        meni.setBackground(UIStil.kartica());
         meni.setPreferredSize(new Dimension(230, 0));
-        meni.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 0, 1, UIStil.border()),
-                BorderFactory.createEmptyBorder(20, 14, 20, 14)
-        ));
+        meni.setBorder(BorderFactory.createEmptyBorder(20, 14, 20, 14));
 
         JLabel logo = new JLabel("  MojaLiga", new ImageIcon(Aplikacija.ikona().getScaledInstance(32, 32, Image.SCALE_SMOOTH)), SwingConstants.LEFT);
         logo.setFont(logo.getFont().deriveFont(Font.BOLD, 20f));
-        logo.setForeground(UIStil.tekst());
+        logo.setForeground(Color.WHITE);
         logo.setAlignmentX(Component.LEFT_ALIGNMENT);
         meni.add(logo);
         meni.add(Box.createVerticalStrut(24));
 
-        dodajStavku(meni, Aplikacija.t("Početna", "Home"), this::prikaziDashboard);
+        pocetna = dodajStavku(meni, Aplikacija.t("Početna", "Home"), this::prikaziDashboard);
         dodajStavku(meni, Aplikacija.t("Novi turnir", "New tournament"), () -> prikazi(new NoviTurnirPanel(this)));
         dodajStavku(meni, Aplikacija.t("Moj profil", "My profile"), () -> prikazi(new ProfilPanel()));
         dodajStavku(meni, Aplikacija.t("Poslovni profil", "Business profile"), () -> prikazi(new PoslovniPanel()));
@@ -45,7 +43,19 @@ public class GlavniProzor extends JFrame {
 
         meni.add(Box.createVerticalGlue());
 
-        UIStil.Dugme odjava = UIStil.opasno(Aplikacija.t("Odjava", "Log out"));
+        // podaci o prijavljenom korisniku
+        JLabel korisnik = new JLabel("<html><b>" + Aplikacija.korisnik().getIme() + " "
+                + Aplikacija.korisnik().getPrezime() + "</b><br><span style='color:#b9ddcb'>"
+                + (Aplikacija.korisnik().isOrganizator()
+                ? Aplikacija.t("Organizator", "Organizer") : Aplikacija.t("Korisnik", "User"))
+                + "</span></html>");
+        korisnik.setForeground(Color.WHITE);
+        korisnik.setAlignmentX(Component.LEFT_ALIGNMENT);
+        korisnik.setBorder(BorderFactory.createEmptyBorder(0, 6, 12, 0));
+        meni.add(korisnik);
+
+        UIStil.Dugme odjava = new UIStil.Dugme(Aplikacija.t("Odjava", "Log out"),
+                new Color(255, 255, 255, 32), new Color(255, 255, 255, 72), Color.WHITE, 14);
         odjava.setAlignmentX(Component.LEFT_ALIGNMENT);
         odjava.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         odjava.addActionListener(e -> {
@@ -60,24 +70,41 @@ public class GlavniProzor extends JFrame {
         prikaziDashboard();
     }
 
-    private void dodajStavku(JPanel meni, String tekst, Runnable akcija) {
-        UIStil.Dugme b = UIStil.sekundarno(tekst);
+    private UIStil.Dugme dodajStavku(JPanel meni, String tekst, Runnable akcija) {
+        UIStil.Dugme b = UIStil.meniStavka(tekst);
         b.setHorizontalAlignment(SwingConstants.LEFT);
         b.setAlignmentX(Component.LEFT_ALIGNMENT);
-        b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
-        b.addActionListener(e -> akcija.run());
+        b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
+        b.addActionListener(e -> {
+            oznaci(b);
+            akcija.run();
+        });
+        stavke.add(b);
         meni.add(b);
-        meni.add(Box.createVerticalStrut(8));
+        meni.add(Box.createVerticalStrut(4));
+        return b;
+    }
+
+    // označi aktivnu stavku menija
+    private void oznaci(UIStil.Dugme aktivna) {
+        for (UIStil.Dugme d : stavke) d.setAktivno(d == aktivna);
     }
 
     public void prikazi(JPanel panel) {
+        UIStil.stilizujSve(panel);
         sadrzaj.removeAll();
         sadrzaj.add(panel, BorderLayout.CENTER);
         sadrzaj.revalidate();
         sadrzaj.repaint();
     }
 
-    public void prikaziDashboard() { prikazi(new DashboardPanel(this)); }
+    public void prikaziDashboard() {
+        oznaci(pocetna);
+        prikazi(new DashboardPanel(this));
+    }
 
-    public void otvoriTurnir(Turnir t) { prikazi(new TurnirPanel(this, t)); }
+    public void otvoriTurnir(Turnir t) {
+        oznaci(pocetna);
+        prikazi(new TurnirPanel(this, t));
+    }
 }
