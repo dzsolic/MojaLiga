@@ -11,7 +11,7 @@ public class LoginEkran extends JFrame {
 
     public LoginEkran() {
         setTitle("MojaLiga - " + Aplikacija.t("Prijava", "Login"));
-        setIconImage(Aplikacija.ikona());
+        setIconImages(Logo.ikone());
         setSize(940, 560);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -43,15 +43,15 @@ public class LoginEkran extends JFrame {
 
         pozadina.add(kartica);
 
-        // lijeva zelena strana s lopticom i sloganom
+        // lijeva zelena strana s logom i sloganom
         UIUkras.Gradijent lijevo = new UIUkras.Gradijent(0);
         lijevo.setPreferredSize(new Dimension(400, 0));
         lijevo.setLayout(new GridBagLayout());
         JPanel stub = new JPanel();
         stub.setOpaque(false);
         stub.setLayout(new BoxLayout(stub, BoxLayout.Y_AXIS));
-        UIUkras.Ilustracija lopta = new UIUkras.Ilustracija(1, 190, false);
-        lopta.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel logo = new JLabel(Logo.slika(130, Color.WHITE));
+        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
         JLabel naziv = new JLabel("MojaLiga");
         naziv.setFont(naziv.getFont().deriveFont(Font.BOLD, 40f));
         naziv.setForeground(Color.WHITE);
@@ -62,8 +62,8 @@ public class LoginEkran extends JFrame {
                 + "</div></html>");
         slogan.setForeground(new Color(210, 235, 222));
         slogan.setAlignmentX(Component.CENTER_ALIGNMENT);
-        stub.add(lopta);
-        stub.add(Box.createVerticalStrut(14));
+        stub.add(logo);
+        stub.add(Box.createVerticalStrut(24));
         stub.add(naziv);
         stub.add(Box.createVerticalStrut(10));
         stub.add(slogan);

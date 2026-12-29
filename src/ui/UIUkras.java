@@ -5,7 +5,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 import java.awt.geom.*;
 
-// Ukrasi: gradijenti, nacrtane ikone, animirana lopta i posebni prikazi za tabelu
+// Ukrasi: gradijenti, nacrtane ikone i posebni prikazi za tabelu
 public class UIUkras {
 
     public static Color gore() {
@@ -138,36 +138,14 @@ public class UIUkras {
         return p;
     }
 
-    // ---------- Velika ilustracija (opciono animirana lopta) ----------
+    // ---------- Velika ilustracija ----------
     public static class Ilustracija extends JComponent {
         private final int tip;
-        private final boolean animiraj;
-        private double kut;
-        private Timer timer;
 
-        public Ilustracija(int tip, int velicina, boolean animiraj) {
+        public Ilustracija(int tip, int velicina) {
             this.tip = tip;
-            this.animiraj = animiraj;
             setPreferredSize(new Dimension(velicina, velicina));
             setOpaque(false);
-        }
-
-        @Override
-        public void addNotify() {
-            super.addNotify();
-            if (animiraj) {
-                timer = new Timer(30, e -> {
-                    kut += 0.06;
-                    repaint();
-                });
-                timer.start();
-            }
-        }
-
-        @Override
-        public void removeNotify() {
-            if (timer != null) timer.stop();
-            super.removeNotify();
         }
 
         @Override
@@ -178,10 +156,6 @@ public class UIUkras {
             g2.fillOval(w / 2 - s / 2, h / 2 - s / 2, s, s);
             g2.setColor(new Color(255, 255, 255, 22));
             g2.fillOval(w / 2 - s * 4 / 10, h / 2 - s * 4 / 10, s * 8 / 10, s * 8 / 10);
-            if (animiraj) {
-                g2.translate(0, -Math.abs(Math.sin(kut * 0.5)) * s * 0.06);
-                g2.rotate(kut, w / 2.0, h / 2.0);
-            }
             ikona(g2, tip, w / 2.0, h / 2.0, s * 0.66, tip == 0 ? new Color(255, 214, 96) : Color.WHITE, dolje());
             g2.dispose();
         }

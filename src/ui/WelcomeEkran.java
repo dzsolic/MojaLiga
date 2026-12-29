@@ -8,7 +8,7 @@ public class WelcomeEkran extends JFrame {
 
     public WelcomeEkran() {
         setTitle("MojaLiga");
-        setIconImage(Aplikacija.ikona());
+        setIconImages(Logo.ikone());
         setSize(720, 480);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -37,7 +37,7 @@ public class WelcomeEkran extends JFrame {
             UIUkras.Gradijent k = new UIUkras.Gradijent(26);
             k.setLayout(new BorderLayout(20, 0));
             k.setBorder(BorderFactory.createEmptyBorder(12, 28, 12, 24));
-            k.add(new UIUkras.Ilustracija(new int[]{0, 3, 4}[i], 190, false), BorderLayout.WEST);
+            k.add(new UIUkras.Ilustracija(new int[]{0, 3, 4}[i], 190), BorderLayout.WEST);
             JLabel l = new JLabel("<html><div style='width:250px'>"
                     + "<h1 style='margin-bottom:10px;'>" + slajdovi[i][0] + "</h1>"
                     + "<p style='font-size:14px;'>" + slajdovi[i][1] + "</p></div></html>");

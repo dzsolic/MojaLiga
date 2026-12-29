@@ -1,5 +1,7 @@
 package ui;
 
+import service.Validacija.Greska;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -54,13 +56,11 @@ public class RegistracijaEkran extends JDialog {
         add(pozadina);
 
         registruj.addActionListener(e -> {
-            boolean ok = Aplikacija.auth.registruj(korisnicko.getText().trim(),
+            Greska greska = Aplikacija.auth.registruj(korisnicko.getText().trim(),
                     new String(lozinka.getPassword()), ime.getText().trim(),
                     prezime.getText().trim(), email.getText().trim(), organizator.isSelected());
-            if (!ok) {
-                Aplikacija.poruka(Aplikacija.t(
-                        "Korisničko ime je zauzeto/prazno ili je lozinka kraća od 6 znakova.",
-                        "Username is taken/empty or the password is shorter than 6 characters."));
+            if (greska != null) {
+                Aplikacija.poruka(PorukeValidacije.tekst(greska));
                 return;
             }
             Aplikacija.sacuvaj();

@@ -1,6 +1,8 @@
 package ui;
 
 import model.Korisnik;
+import service.Validacija;
+import service.Validacija.Greska;
 
 import javax.swing.*;
 import java.awt.*;
@@ -42,6 +44,12 @@ public class ProfilPanel extends JPanel {
         forma.add(sacuvaj);
 
         sacuvaj.addActionListener(e -> {
+            Greska greska = Validacija.licniPodaci(ime.getText().trim(),
+                    prezime.getText().trim(), email.getText().trim());
+            if (greska != null) {
+                Aplikacija.poruka(PorukeValidacije.tekst(greska));
+                return;
+            }
             k.setIme(ime.getText().trim());
             k.setPrezime(prezime.getText().trim());
             k.setEmail(email.getText().trim());

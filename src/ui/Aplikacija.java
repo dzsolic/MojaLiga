@@ -9,7 +9,6 @@ import storage.DatotekaStorage;
 import javax.swing.*;
 import javax.swing.plaf.FontUIResource;
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Collections;
 
@@ -22,7 +21,22 @@ public class Aplikacija {
         podaci = storage.ucitaj();
         auth = new Autentifikacija(podaci.getKorisnici());
         primijeniTemu();
+        upozoriNaOstecenePodatke();
         new SplashEkran().setVisible(true);
+    }
+
+    // Ako datoteka nije mogla biti učitana, korisnik to mora znati prije nego nastavi
+    private static void upozoriNaOstecenePodatke() {
+        if (!storage.isOstecena()) return;
+        String tekst = "Datoteka s podacima je oštećena i nije učitana.\n";
+        if (storage.getKopija() != null) {
+            tekst += "Njena kopija je sačuvana kao:\n" + storage.getKopija().getAbsolutePath()
+                    + "\nAplikacija se pokreće s praznim podacima.";
+        } else {
+            tekst += "Kopiju nije bilo moguće napraviti, pa se izmjene neće čuvati\n"
+                    + "kako originalna datoteka ne bi bila prepisana.";
+        }
+        JOptionPane.showMessageDialog(null, tekst, "MojaLiga", JOptionPane.WARNING_MESSAGE);
     }
 
     public static Korisnik korisnik() { return auth.getPrijavljeni(); }
@@ -50,19 +64,6 @@ public class Aplikacija {
 
     public static void poruka(String tekst) {
         JOptionPane.showMessageDialog(null, tekst);
-    }
-
-    public static Image ikona() {
-        BufferedImage i = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g = i.createGraphics();
-        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g.setColor(new Color(31, 78, 61));
-        g.fillOval(2, 2, 60, 60);
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("SansSerif", Font.BOLD, 26));
-        g.drawString("ML", 13, 41);
-        g.dispose();
-        return i;
     }
 
     public static void primijeniTemu() {

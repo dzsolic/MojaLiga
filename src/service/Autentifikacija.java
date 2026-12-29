@@ -1,6 +1,7 @@
 package service;
 
 import model.Korisnik;
+import service.Validacija.Greska;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -34,14 +35,19 @@ public class Autentifikacija {
         return null;
     }
 
-    public boolean registruj(String korisnickoIme, String lozinka, String ime,
-                             String prezime, String email, boolean organizator) {
-        if (korisnickoIme.isBlank() || lozinka.length() < 6) return false;
-        if (nadji(korisnickoIme) != null) return false;
+    /** Registruje korisnika. Vraća null ako je uspjelo, inače razlog odbijanja. */
+    public Greska registruj(String korisnickoIme, String lozinka, String ime,
+                            String prezime, String email, boolean organizator) {
+        Greska greska = Validacija.korisnickoIme(korisnickoIme);
+        if (greska == null && nadji(korisnickoIme) != null) greska = Greska.KORISNICKO_IME_ZAUZETO;
+        if (greska == null) greska = Validacija.lozinka(lozinka);
+        if (greska == null) greska = Validacija.licniPodaci(ime, prezime, email);
+        if (greska != null) return greska;
+
         String salt = UUID.randomUUID().toString();
         korisnici.add(new Korisnik(korisnickoIme, salt, hash(lozinka, salt),
                 ime, prezime, email, organizator));
-        return true;
+        return null;
     }
 
     public Korisnik prijavi(String korisnickoIme, String lozinka) {
@@ -53,7 +59,7 @@ public class Autentifikacija {
     }
 
     public boolean promijeniLozinku(Korisnik k, String stara, String nova) {
-        if (!k.getHashLozinke().equals(hash(stara, k.getSalt())) || nova.length() < 6) return false;
+        if (!k.getHashLozinke().equals(hash(stara, k.getSalt())) || Validacija.lozinka(nova) != null) return false;
         String salt = UUID.randomUUID().toString();
         k.setLozinka(salt, hash(nova, salt));
         return true;

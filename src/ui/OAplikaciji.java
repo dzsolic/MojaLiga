@@ -18,7 +18,7 @@ public class OAplikaciji extends JPanel {
         UIStil.Kartica kartica = new UIStil.Kartica(18);
         kartica.setLayout(new FlowLayout(FlowLayout.LEFT, 24, 16));
 
-        JLabel logo = new JLabel(new ImageIcon(Aplikacija.ikona()));
+        JLabel logo = new JLabel(Logo.slika(80, UIStil.tekst()));
         JLabel tekst = new JLabel("<html><h2 style='margin-top:0;'>MojaLiga 1.0</h2>"
                 + "<p>" + Aplikacija.t(
                 "Desktop aplikacija za organizaciju rekreativnih liga i kup turnira.<br>"

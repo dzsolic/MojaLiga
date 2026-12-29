@@ -142,7 +142,7 @@ public class KupPanel extends JPanel {
         p.setBorder(BorderFactory.createEmptyBorder(14, 20, 14, 20));
         p.setAlignmentY(Component.CENTER_ALIGNMENT);
 
-        UIUkras.Ilustracija pehar = new UIUkras.Ilustracija(0, 80, false);
+        UIUkras.Ilustracija pehar = new UIUkras.Ilustracija(0, 80);
         pehar.setAlignmentX(Component.CENTER_ALIGNMENT);
         JLabel naslov = new JLabel(Aplikacija.t("POBJEDNIK", "WINNER"));
         naslov.setForeground(new Color(255, 220, 120));

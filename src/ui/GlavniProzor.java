@@ -12,7 +12,7 @@ public class GlavniProzor extends JFrame {
 
     public GlavniProzor() {
         setTitle("MojaLiga - " + Aplikacija.korisnik().getIme());
-        setIconImage(Aplikacija.ikona());
+        setIconImages(Logo.ikone());
         setSize(1180, 740);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -27,7 +27,7 @@ public class GlavniProzor extends JFrame {
         meni.setPreferredSize(new Dimension(230, 0));
         meni.setBorder(BorderFactory.createEmptyBorder(20, 14, 20, 14));
 
-        JLabel logo = new JLabel("  MojaLiga", new ImageIcon(Aplikacija.ikona().getScaledInstance(32, 32, Image.SCALE_SMOOTH)), SwingConstants.LEFT);
+        JLabel logo = new JLabel("  MojaLiga", Logo.slika(32, Color.WHITE), SwingConstants.LEFT);
         logo.setFont(logo.getFont().deriveFont(Font.BOLD, 20f));
         logo.setForeground(Color.WHITE);
         logo.setAlignmentX(Component.LEFT_ALIGNMENT);

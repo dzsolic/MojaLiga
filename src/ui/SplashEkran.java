@@ -12,7 +12,7 @@ public class SplashEkran extends JWindow {
         p.setLayout(new BorderLayout(14, 14));
         p.setBorder(BorderFactory.createEmptyBorder(30, 40, 28, 40));
 
-        JComponent logo = new UIUkras.Ilustracija(1, 130, true);
+        JLabel logo = new JLabel(Logo.slika(120, Color.WHITE), SwingConstants.CENTER);
         JLabel naslov = new JLabel("MojaLiga", SwingConstants.CENTER);
         naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 36f));
         naslov.setForeground(Color.WHITE);
@@ -29,12 +29,16 @@ public class SplashEkran extends JWindow {
 
         JPanel sredina = new JPanel(new GridLayout(0, 1, 6, 6));
         sredina.setOpaque(false);
-        sredina.add(logo);
         sredina.add(naslov);
         sredina.add(podnaslov);
 
-        p.add(sredina, BorderLayout.CENTER);
-        p.add(traka, BorderLayout.SOUTH);
+        JPanel dno = new JPanel(new BorderLayout(0, 18));
+        dno.setOpaque(false);
+        dno.add(sredina, BorderLayout.CENTER);
+        dno.add(traka, BorderLayout.SOUTH);
+
+        p.add(logo, BorderLayout.CENTER);
+        p.add(dno, BorderLayout.SOUTH);
 
         setContentPane(p);
         setSize(460, 340);
