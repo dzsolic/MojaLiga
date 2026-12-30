@@ -5,7 +5,6 @@ import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 import java.awt.geom.*;
 
-// Ukrasi: gradijenti, nacrtane ikone i posebni prikazi za tabelu
 public class UIUkras {
 
     public static Color gore() {
@@ -22,7 +21,6 @@ public class UIUkras {
         return g2;
     }
 
-    // ---------- Panel sa zelenim gradijentom i linijama terena ----------
     public static class Gradijent extends JPanel {
         private final int radius;
 
@@ -41,7 +39,6 @@ public class UIUkras {
             g2.setPaint(new GradientPaint(0, 0, gore(), w * 0.5f, h, dolje()));
             g2.fill(oblik);
             g2.setClip(oblik);
-            // diskretne linije terena
             g2.setColor(new Color(255, 255, 255, 20));
             g2.setStroke(new BasicStroke(2f));
             int d = (int) (Math.min(w, h) * 1.25);
@@ -53,8 +50,7 @@ public class UIUkras {
         }
     }
 
-    // ---------- Nacrtane ikone ----------
-    // tip: 0 pehar, 1 lopta, 2 ljudi, 3 izvlačenje, 4 grafikon
+
     public static void ikona(Graphics2D g, int tip, double cx, double cy, double s, Color fg, Color bg) {
         g = (Graphics2D) g.create();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -62,7 +58,7 @@ public class UIUkras {
         float deb = (float) (s * 0.075);
         g.setStroke(new BasicStroke(deb, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         switch (tip) {
-            case 0: { // pehar
+            case 0: {
                 Path2D tijelo = new Path2D.Double();
                 tijelo.moveTo(cx - 0.30 * s, cy - 0.36 * s);
                 tijelo.lineTo(cx + 0.30 * s, cy - 0.36 * s);
@@ -76,7 +72,7 @@ public class UIUkras {
                 g.fill(new RoundRectangle2D.Double(cx - 0.20 * s, cy + 0.28 * s, 0.40 * s, 0.09 * s, 6, 6));
                 break;
             }
-            case 1: { // lopta
+            case 1: {
                 double r = 0.42 * s;
                 g.fill(new Ellipse2D.Double(cx - r, cy - r, 2 * r, 2 * r));
                 g.setClip(new Ellipse2D.Double(cx - r, cy - r, 2 * r, 2 * r));
@@ -91,14 +87,14 @@ public class UIUkras {
                 }
                 break;
             }
-            case 2: { // ljudi
+            case 2: {
                 g.fill(new Ellipse2D.Double(cx - 0.30 * s, cy - 0.30 * s, 0.26 * s, 0.26 * s));
                 g.fill(new Arc2D.Double(cx - 0.38 * s, cy + 0.02 * s, 0.42 * s, 0.42 * s, 0, 180, Arc2D.CHORD));
                 g.fill(new Ellipse2D.Double(cx + 0.04 * s, cy - 0.22 * s, 0.26 * s, 0.26 * s));
                 g.fill(new Arc2D.Double(cx - 0.04 * s, cy + 0.10 * s, 0.42 * s, 0.42 * s, 0, 180, Arc2D.CHORD));
                 break;
             }
-            case 3: { // izvlačenje (dvije ukrštene strelice)
+            case 3: {
                 g.draw(new CubicCurve2D.Double(cx - 0.38 * s, cy - 0.20 * s, cx - 0.02 * s, cy - 0.20 * s,
                         cx - 0.02 * s, cy + 0.20 * s, cx + 0.26 * s, cy + 0.20 * s));
                 g.fill(trougao(cx + 0.38 * s, cy + 0.20 * s, 0.14 * s, 0));
@@ -107,7 +103,7 @@ public class UIUkras {
                 g.fill(trougao(cx + 0.38 * s, cy - 0.20 * s, 0.14 * s, 0));
                 break;
             }
-            default: { // grafikon
+            default: {
                 g.fill(new RoundRectangle2D.Double(cx - 0.34 * s, cy - 0.02 * s, 0.17 * s, 0.38 * s, 5, 5));
                 g.fill(new RoundRectangle2D.Double(cx - 0.085 * s, cy - 0.20 * s, 0.17 * s, 0.56 * s, 5, 5));
                 g.fill(new RoundRectangle2D.Double(cx + 0.17 * s, cy - 0.38 * s, 0.17 * s, 0.74 * s, 5, 5));
@@ -128,7 +124,6 @@ public class UIUkras {
         return p;
     }
 
-    // trougao koji "gleda" udesno, vrh u (x, y)
     private static Path2D trougao(double x, double y, double v, double ugao) {
         Path2D p = new Path2D.Double();
         p.moveTo(x, y);
@@ -138,7 +133,6 @@ public class UIUkras {
         return p;
     }
 
-    // ---------- Velika ilustracija ----------
     public static class Ilustracija extends JComponent {
         private final int tip;
 
@@ -161,7 +155,6 @@ public class UIUkras {
         }
     }
 
-    // ---------- Okrugla značka s ikonom (za kartice sa statistikom) ----------
     public static class Bedz extends JComponent {
         private final int tip;
         private final Color boja;
@@ -185,9 +178,7 @@ public class UIUkras {
         }
     }
 
-    // ---------- Posebni prikazi kolona u tabeli ----------
 
-    // Kolona s rangom: prva tri mjesta dobiju zlatni/srebrni/bronzani krug
     public static void rangKolona(JTable t, int kolona) {
         t.getColumnModel().getColumn(kolona).setMaxWidth(70);
         t.getColumnModel().getColumn(kolona).setCellRenderer(new DefaultTableCellRenderer() {
@@ -228,7 +219,6 @@ public class UIUkras {
         });
     }
 
-    // Kolona s golrazlikom: zeleno (+), crveno (-)
     public static void golRazlika(JTable t, int kolona) {
         t.getColumnModel().getColumn(kolona).setCellRenderer(new DefaultTableCellRenderer() {
             @Override
@@ -249,7 +239,6 @@ public class UIUkras {
         });
     }
 
-    // Istaknuta kolona (npr. bodovi)
     public static void istaknuta(JTable t, int kolona) {
         t.getColumnModel().getColumn(kolona).setCellRenderer(new DefaultTableCellRenderer() {
             @Override
@@ -265,7 +254,7 @@ public class UIUkras {
         });
     }
 
-    // Centrirane brojčane kolone
+
     public static void centriraj(JTable t, int... kolone) {
         for (int k : kolone) {
             t.getColumnModel().getColumn(k).setCellRenderer(new DefaultTableCellRenderer() {

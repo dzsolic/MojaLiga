@@ -43,7 +43,6 @@ public class GlavniProzor extends JFrame {
 
         meni.add(Box.createVerticalGlue());
 
-        // podaci o prijavljenom korisniku
         JLabel korisnik = new JLabel("<html><b>" + Aplikacija.korisnik().getIme() + " "
                 + Aplikacija.korisnik().getPrezime() + "</b><br><span style='color:#b9ddcb'>"
                 + (Aplikacija.korisnik().isOrganizator()
@@ -85,7 +84,6 @@ public class GlavniProzor extends JFrame {
         return b;
     }
 
-    // označi aktivnu stavku menija
     private void oznaci(UIStil.Dugme aktivna) {
         for (UIStil.Dugme d : stavke) d.setAktivno(d == aktivna);
     }

@@ -22,7 +22,6 @@ public class DashboardPanel extends JPanel {
             ekipe += t.getEkipe().size();
         }
 
-        // Veliki zeleni baner s pozdravom
         UIUkras.Gradijent hero = new UIUkras.Gradijent(22);
         hero.setLayout(new BorderLayout(10, 0));
         hero.setBorder(BorderFactory.createEmptyBorder(24, 30, 24, 24));
@@ -64,7 +63,6 @@ public class DashboardPanel extends JPanel {
         vrh.add(kartice, BorderLayout.CENTER);
         add(vrh, BorderLayout.NORTH);
 
-        // Lijevo: lista turnira u zaobljenoj kartici
         JList<Turnir> lista = new JList<>(turniri.toArray(new Turnir[0]));
         UIStil.stilizujListu(lista);
         JScrollPane scroll = new JScrollPane(lista);

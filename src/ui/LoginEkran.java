@@ -43,7 +43,6 @@ public class LoginEkran extends JFrame {
 
         pozadina.add(kartica);
 
-        // lijeva zelena strana s logom i sloganom
         UIUkras.Gradijent lijevo = new UIUkras.Gradijent(0);
         lijevo.setPreferredSize(new Dimension(400, 0));
         lijevo.setLayout(new GridBagLayout());

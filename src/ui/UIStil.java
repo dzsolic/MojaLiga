@@ -14,7 +14,6 @@ public class UIStil {
         return Aplikacija.podaci != null && Aplikacija.podaci.isTamna();
     }
 
-    // Dinamičke boje koje prate svijetlu/tamnu temu
     public static Color pozadina() {
         return tamna() ? new Color(24, 28, 32) : new Color(244, 246, 249);
     }
@@ -36,7 +35,6 @@ public class UIStil {
     }
 
     public static final Color PRIMARNA = new Color(31, 115, 86);       // Sportska zelena
-    // Zelena za tekst: svjetlija u tamnoj temi radi kontrasta
     public static Color akcent() {
         return tamna() ? new Color(94, 214, 160) : PRIMARNA;
     }
@@ -54,7 +52,6 @@ public class UIStil {
         return tamna() ? new Color(68, 76, 86) : new Color(208, 215, 223);
     }
 
-    // Zaobljeno dugme sa hover efektom
     public static class Dugme extends JButton {
         private final Color normal;
         private final Color hover;
@@ -97,7 +94,6 @@ public class UIStil {
             });
         }
 
-        // Istaknuta (aktivna) stavka, koristi se u bočnom meniju
         public Dugme meni() {
             this.meniMod = true;
             return this;
@@ -126,7 +122,6 @@ public class UIStil {
         }
     }
 
-    // Stavka bočnog menija (na zelenoj pozadini): providna, bijeli tekst
     public static Dugme meniStavka(String text) {
         return new Dugme(text, new Color(0, 0, 0, 0), new Color(255, 255, 255, 38), Color.WHITE, 14).meni();
     }
@@ -143,7 +138,6 @@ public class UIStil {
         return new Dugme(text, OPASNA, OPASNA_HOVER, Color.WHITE, 14);
     }
 
-    // Zaobljena kartica (panel)
     public static class Kartica extends JPanel {
         private final int radius;
 

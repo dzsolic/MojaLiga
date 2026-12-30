@@ -8,12 +8,8 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Logo "ML". Crta se vektorski, pa je oštar u svakoj veličini i može biti
- * u bilo kojoj boji (bijeli na zelenoj pozadini, crni na svijetloj).
- */
+
 public class Logo {
-    // tačke originalnog crteža, pomjerene tako da logo počinje u (0, 0)
     private static final int SIRINA = 2480;
     private static final int VISINA = 1951;
     private static final int[][][] DIJELOVI = {
@@ -36,7 +32,6 @@ public class Logo {
         return p;
     }
 
-    // Nacrtaj logo centriran u zadanom okviru, uz očuvan omjer
     private static void nacrtaj(Graphics g, double x, double y, double sirina, double visina, Color boja) {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -48,7 +43,6 @@ public class Logo {
         g2.dispose();
     }
 
-    // Logo kao sličica zadane visine (meni, prijava, splash, O aplikaciji)
     public static ImageIcon slika(int visina, Color boja) {
         int sirina = (int) Math.ceil(visina * (double) SIRINA / VISINA);
         BufferedImage i = new BufferedImage(sirina, visina, BufferedImage.TYPE_INT_ARGB);
@@ -58,7 +52,6 @@ public class Logo {
         return new ImageIcon(i);
     }
 
-    // Ikone prozora: crni logo na bijeloj podlozi, da se vidi i na tamnoj traci
     public static List<Image> ikone() {
         List<Image> lista = new ArrayList<>();
         for (int s : new int[]{16, 32, 48, 64, 128, 256}) {

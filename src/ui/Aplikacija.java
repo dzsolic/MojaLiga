@@ -25,7 +25,6 @@ public class Aplikacija {
         new SplashEkran().setVisible(true);
     }
 
-    // Ako datoteka nije mogla biti učitana, korisnik to mora znati prije nego nastavi
     private static void upozoriNaOstecenePodatke() {
         if (!storage.isOstecena()) return;
         String tekst = "Datoteka s podacima je oštećena i nije učitana.\n";

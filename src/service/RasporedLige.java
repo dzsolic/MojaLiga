@@ -5,7 +5,6 @@ import java.util.*;
 
 public class RasporedLige {
 
-    // Liga: svako sa svakim, uz uzvrat ako je uključen
     public void napraviLigu(Turnir t) {
         List<Ekipa> lista = new ArrayList<>(t.getEkipe());
         if (lista.size() % 2 != 0) {

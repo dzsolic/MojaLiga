@@ -6,7 +6,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
-// Grafički prikaz kupa: kolone po kolima, svaki par je kartica, na kraju pehar
 public class KupPanel extends JPanel {
     private final Turnir turnir;
     private final JPanel sadrzaj = new JPanel();
